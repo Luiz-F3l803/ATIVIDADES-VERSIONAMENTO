@@ -1,0 +1,233 @@
+/* ========================= */
+/* Layout base com CSS Grid */
+/* ========================= */
+
+body {
+    margin: 0;
+    /* Remove margem padrão do navegador */
+
+    font-family: Arial, sans-serif;
+    /* Define a fonte padrão do site */
+
+    display: grid;
+    /* Ativa o CSS Grid no body */
+
+    grid-template-areas:
+        "menu cabecalho"
+        "menu principal";
+    /* Define as áreas do layout:
+       - Menu ocupa a primeira coluna nas duas linhas
+       - Cabeçalho fica na parte superior direita
+       - Conteúdo principal fica abaixo do cabeçalho */
+
+    grid-template-columns: 200px 1fr;
+    /* Define duas colunas:
+       - 200px para o menu
+       - 1fr (restante do espaço) para o conteúdo */
+
+    gap: 10px;
+    /* Espaçamento entre os elementos do grid */
+}
+
+/* ========================= */
+/* Menu Lateral */
+/* ========================= */
+
+.menu-lateral {
+    grid-area: menu;
+    /* Associa essa classe à área chamada "menu" */
+
+    background-color: #f0f0f0;
+    /* Cor de fundo cinza claro */
+
+    padding: 15px;
+    /* Espaçamento interno */
+}
+
+.menu-lateral ul {
+    list-style: none;
+    /* Remove marcadores da lista */
+
+    padding: 0;
+    /* Remove espaçamento interno padrão */
+}
+
+.menu-lateral li {
+    margin: 10px 0;
+    /* Espaçamento vertical entre os itens */
+    /*
+    10px → margem em cima e embaixo
+    0 → margem esquerda e direita
+     */
+}
+
+.menu-lateral a {
+    text-decoration: none;
+    /* Remove sublinhado do link */
+
+    color: #333;
+    /* Cor do texto */
+}
+
+/* ========================= */
+/* Cabeçalho */
+/* ========================= */
+
+.cabecalho {
+    grid-area: cabecalho;
+    /* Associa à área "cabecalho" do grid */
+
+    background: linear-gradient(90deg, #007bff, #00d084);
+    /* Fundo em degradê horizontal */
+
+    color: white;
+    /* Cor do texto */
+
+    padding: 15px;
+    /* Espaçamento interno */
+
+    display: flex;
+    /* Ativa Flexbox */
+    /*Elementos ficam lado a lado (horizontalmente, por padrão)*/
+
+    justify-content: space-between;
+    /* Espaça os elementos horizontalmente */
+
+    align-items: center;
+    /* Alinha verticalmente ao centro */
+    
+}
+
+.cabecalho h1 {
+    margin: 0;
+    /* Remove margem padrão do título */
+}
+
+/* ========================= */
+/* Botão com Transição */
+/* ========================= */
+
+.btn-animate {
+    background-color: #fff;
+    /* Fundo branco */
+
+    color: #007bff;
+    /* Cor do texto azul */
+
+    border: 2px solid #007bff;
+    /* Borda azul */
+
+    padding: 10px 20px;
+    /* Espaçamento interno */
+
+    cursor: pointer;
+    /* Cursor muda para mãozinha */
+
+    transition: background-color 0.3s, color 0.3s;
+    /* Transição suave de 0.3 segundos ao mudar cor */
+}
+
+.btn-animate:hover {
+    background-color: #007bff;
+    /* Muda fundo ao passar o mouse */
+
+    color: white;
+    /* Muda cor do texto */
+}
+
+/* ========================= */
+/* Conteúdo Principal */
+/* ========================= */
+
+.principal {
+    grid-area: principal;
+    /* Associa à área "principal" */
+
+    display: flex;
+    /* Usa Flexbox */
+    /*Elementos ficam lado a lado (horizontalmente, por padrão)*/
+    
+    flex-direction: column;
+    /* Organiza os elementos em coluna */
+
+    gap: 10px;
+    /* Espaçamento entre as caixas */
+
+    padding: 15px;
+    /* Espaçamento interno */
+}
+
+.content-box {
+    background-color: #e0e0e0;
+    /* Fundo cinza claro */
+
+    padding: 20px;
+    /* Espaçamento interno */
+
+    border-radius: 5px;
+    /* Cantos arredondados */
+
+    animation: slideIn 0.5s ease-out;
+    /* Aplica animação ao carregar */
+    /*animation: nome duração tipo;*/
+}
+
+/* ========================= */
+/* Animação */
+/* ========================= */
+
+@keyframes slideIn {
+
+    from {
+        opacity: 0;
+        /* Começa invisível */
+
+        transform: translateY(20px);
+        /* Começa 20px abaixo */
+    }
+
+    to {
+        opacity: 1;
+        /* Fica visível */
+
+        transform: translateY(0);
+        /* Volta para posição original */
+    }
+}
+
+/* ========================= */
+/* Responsividade */
+/* ========================= */
+
+/* Para telas menores que 768px (celulares) */
+@media (max-width: 768px) {
+
+    body {
+        grid-template-columns: 1fr;
+        /* Apenas uma coluna */
+
+        grid-template-areas:
+            "cabecalho"
+            "principal";
+        /* Remove o menu do layout */
+    }
+
+    .menu-lateral {
+        display: none;
+        /* Esconde o menu lateral */
+    }
+}
+
+/* Para tablets (entre 769px e 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+
+    body {
+        grid-template-columns: 180px 1fr;
+        /* Menu um pouco menor */
+    }
+
+    .menu-lateral {
+        width: 180px;
+        /* Ajusta largura do menu */
+    }
+}
